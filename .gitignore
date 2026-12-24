@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+frontends/*/node_modules/
+frontends/*/dist/
