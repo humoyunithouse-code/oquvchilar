@@ -25,6 +25,9 @@ class OutOfStockError(Exception):
     def __init__(self, product_name):
         self.product_name = product_name
 
+def preloader_snippet(request):
+    return render(request, 'shop/preloader_snippet')
+
 def homega(request):
     return render(request, 'shop/homega.html')
 

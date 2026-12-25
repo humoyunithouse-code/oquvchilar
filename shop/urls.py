@@ -9,7 +9,8 @@ app_name = 'shop'
 
 urlpatterns = [
     path('home/', views.homega, name='home'),
-    path('', views.sales_home, name='sales_home'),
+    path('home', views.sales_home, name='sales_home'),
+    path('', views.preloader_snippet, name='preloader_snippet'),
     path('services/fast-delivery/', views.fast_delivery, name='fast_delivery'),
     path('services/couriers/<int:courier_id>/delete/', views.delete_courier, name='delete_courier'),
     path('services/quality-guarantee/', views.quality_guarantee, name='quality_guarantee'),

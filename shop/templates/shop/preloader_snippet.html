@@ -1,0 +1,10 @@
+{% load static %}
+<!-- Bu qismni o'zingizning base.html faylingizga qo'shing (boshqa joylariga tegmang) -->
+<link rel="stylesheet" href="{% static 'css/preloader.css' %}">
+
+<div id="preloader">
+  <img src="{% static 'img/logo.png' %}" alt="Logotip" class="spin-logo">
+  <p>Yuklanmoqda...</p>
+</div>
+
+<script src="{% static 'js/preloader.js' %}"></script>
