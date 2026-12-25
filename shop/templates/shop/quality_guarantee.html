@@ -1,0 +1,76 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Sifat kafolati · Yangi Savat{% endblock %}
+
+{% block extra_head %}
+<style>
+    .guarantee-hero {
+        text-align: center;
+        padding: 36px 20px 22px;
+    }
+    .guarantee-hero h1 {
+        margin: 0 0 10px;
+        color: var(--green-dark, #193f32);
+        font-size: 32px;
+    }
+    .guarantee-hero p {
+        margin: 0 auto;
+        max-width: 560px;
+        color: var(--muted, #68756c);
+        line-height: 1.6;
+    }
+    .guarantee-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 18px 0 36px;
+    }
+    .guarantee-card {
+        padding: 24px 20px;
+        border: 1px solid var(--line, #e4e9e3);
+        border-radius: 18px;
+        background: #fff;
+        text-align: center;
+    }
+    .guarantee-card-icon {
+        font-size: 38px;
+        display: block;
+        margin-bottom: 12px;
+    }
+    .guarantee-card h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        color: var(--green-dark, #193f32);
+    }
+    .guarantee-card p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted, #68756c);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="guarantee-hero">
+    <h1>Sifat kafolati</h1>
+    <p>Har bir mahsulot yetkazib berishdan oldin tekshiriladi. Yangi Savatda faqat sifatli va yangi mahsulotlar taklif etiladi.</p>
+</section>
+<section class="guarantee-grid">
+    <article class="guarantee-card">
+        <span class="guarantee-card-icon" aria-hidden="true">🌿</span>
+        <h2>Yangi va tabiiy</h2>
+        <p>Mahsulotlar kunlik yetkazib beriladi va saqlash shartlariga rioya qilinadi.</p>
+    </article>
+    <article class="guarantee-card">
+        <span class="guarantee-card-icon" aria-hidden="true">✅</span>
+        <h2>Sifat nazorati</h2>
+        <p>Har bir buyurtma jo‘natishdan oldin miqdor va sifat bo‘yicha tekshiriladi.</p>
+    </article>
+    <article class="guarantee-card">
+        <span class="guarantee-card-icon" aria-hidden="true">🔄</span>
+        <h2>Oson almashtirish</h2>
+        <p>Namunaga mos kelmagan mahsulotni qulay tarzda almashtirish yoki qaytarish mumkin.</p>
+    </article>
+</section>
+{% endblock %}

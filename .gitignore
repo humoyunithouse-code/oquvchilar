@@ -4,3 +4,10 @@ __pycache__/
 venv/
 frontends/*/node_modules/
 frontends/*/dist/
+.env
+db.sqlite3
+staticfiles/
+media/
+*.log
+.pytest_cache/
+.DS_Store

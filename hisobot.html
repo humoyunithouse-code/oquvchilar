@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yangi Savat — Bajarilgan ishlar hisoboti</title>
+<style>
+    :root {
+        --green: #245c45;
+        --green-dark: #173d2f;
+        --mint: #e7f2eb;
+        --cream: #f5f7f3;
+        --ink: #1c2a23;
+        --muted: #66766d;
+        --line: #e1e9e2;
+        --amber: #e59b3c;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        padding: 36px 0 56px;
+        background: radial-gradient(circle at 8% 0%, #e4f2e8 0%, transparent 32%), var(--cream);
+        color: var(--ink);
+        font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 30px 34px;
+        border-radius: 22px;
+        background: linear-gradient(120deg, var(--green-dark) 0%, var(--green) 65%, #3c8c68 100%);
+        color: #fff;
+        box-shadow: 0 14px 34px rgba(23, 61, 47, 0.2);
+    }
+    .hero-label {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.16);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+    }
+    .hero h1 { margin: 12px 0 6px; font-size: 32px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.86); font-size: 14px; }
+    .hero-badge {
+        text-align: center;
+        padding: 18px 24px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.25);
+        min-width: 170px;
+    }
+    .hero-badge strong { display: block; font-size: 46px; line-height: 1; font-weight: 900; }
+    .hero-badge span { font-size: 12px; color: rgba(255,255,255,0.9); }
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 20px 0 26px;
+    }
+    .stat {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: 0 6px 20px rgba(28, 64, 48, 0.05);
+    }
+    .stat strong { display: block; font-size: 26px; color: var(--green-dark); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card {
+        padding: 24px 26px;
+        border-radius: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: 0 6px 20px rgba(28, 64, 48, 0.05);
+        margin-bottom: 18px;
+    }
+    .card h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 16px;
+        font-size: 18px;
+        color: var(--green-dark);
+    }
+    .step-num {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background: var(--mint);
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 800;
+    }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 9px; font-size: 13.5px; line-height: 1.5; color: #394a40; }
+    li:last-child { margin-bottom: 0; }
+    code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #eff5f0;
+        color: var(--green-dark);
+        font-size: 12px;
+        font-family: Consolas, 'Courier New', monospace;
+    }
+    .bar-row { margin-bottom: 15px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+    .bar-top span:last-child { color: var(--green); }
+    .bar { height: 10px; border-radius: 999px; background: #eaf1eb; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--green), #49a378); }
+    .bar i.amber { background: linear-gradient(90deg, #d9822b, var(--amber)); }
+    .shot-box {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--mint);
+        margin-top: 14px;
+    }
+    .shot-box strong { font-size: 14px; color: var(--green-dark); }
+    .shot-box span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .checklist { counter-reset: none; }
+    .checklist li::marker { color: var(--amber); }
+    .verify {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+    }
+    .pill {
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: #edf7ef;
+        color: var(--green-dark);
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .pill.warn { background: #fdf3e4; color: #a8661c; }
+    .footer { text-align: center; margin-top: 10px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header class="hero">
+        <div>
+            <span class="hero-label">Yangi Savat · Reliz tayyorgarligi</span>
+            <h1>Bajarilgan ishlar hisoboti</h1>
+            <p>Papka tartibi, xavfsizlik, HTML/CSS dizayn va skrinshot — to‘liq hisob</p>
+        </div>
+        <div class="hero-badge">
+            <strong>70%</strong>
+            <span>Umumiy tayyorlik</span>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="stat"><strong>22 ta</strong><span>O‘zgartirilgan / qo‘shilgan fayl</span></div>
+        <div class="stat"><strong>1 065</strong><span>Yangi dizayn CSS qatori</span></div>
+        <div class="stat"><strong>2 ta</strong><span>Skrinshot (sahifa + hisobot)</span></div>
+        <div class="stat"><strong>6/6</strong><span>API testlari muvaffaqiyatli</span></div>
+    </section>
+
+    <div class="grid">
+        <div>
+            <section class="card">
+                <h2><span class="step-num">1</span> Papka tartibi va reliz sozlamalari</h2>
+                <ul>
+                    <li><code>shop/static/static/</code> ichidagi preloader fayllari <code>shop/static/{css,js,img}</code> ga ko‘chirildi, <code>logo.png</code> yaratildi.</li>
+                    <li>Xato bo‘sh fayl <code>shop/templates/shop/{% url 'sales_home' %}</code> o‘chirildi.</li>
+                    <li><code>shop/telebot.py</code> → <code>bot/telegram_bot.py</code>; ochiq Telegram tokeni va <code>SECRET_KEY</code> olib tashlandi.</li>
+                    <li><code>Customer</code> modeli <code>shop/models.py</code> ga ko‘chirildi, <code>0009_customer.py</code> migratsiyasi qo‘shildi.</li>
+                    <li><code>settings.py</code>: <code>.env</code>, <code>DEBUG</code>, <code>ALLOWED_HOSTS</code>, <code>CSRF_TRUSTED_ORIGINS</code>, <code>STATIC_ROOT</code>, WhiteNoise.</li>
+                    <li><code>requirements.txt</code>, <code>requirements-bot.txt</code>, <code>.env.example</code>, <code>.gitignore</code>, <code>README.md</code> tayyorlandi; <code>db.sqlite3</code> Git'dan chiqarildi.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2><span class="step-num">2</span> HTML / CSS dizayn</h2>
+                <ul>
+                    <li>Yangi <code>storefront.css</code> (1065 qator) va <code>storefront.js</code> (85 qator).</li>
+                    <li><code>sales_home.html</code> to‘liq qayta yozildi: Tailwind / Font Awesome / Google Fonts CDN'larisiz, offline ishlaydi.</li>
+                    <li>Yangi «Yangi Savat» yashil uslubi: header, qidirish, dropdownlar, hero-karusel, kategoriyalar, mahsulot kartalari, kunlik xaridlar, chegirma, xizmatlar.</li>
+                    <li><code>md:gap-[550px]</code> xatosi tuzatildi, mobil adaptivlik qo‘shildi.</li>
+                    <li>Yetishmayotgan <code>quality_guarantee.html</code> sahifasi yaratildi.</li>
+                </ul>
+                <div class="shot-box">
+                    <div><strong>📸 Do‘kon sahifasi skrinshoti saqlandi</strong><span>screenshot.png · 1440 × 1326 px</span></div>
+                </div>
+            </section>
+        </div>
+
+        <div>
+            <section class="card">
+                <h2><span class="step-num">3</span> Tayyorlik foizi</h2>
+                <div class="bar-row">
+                    <div class="bar-top"><span>Asosiy do‘kon sahifasi dizayni</span><span>100%</span></div>
+                    <div class="bar"><i style="width:100%"></i></div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-top"><span>Papka tartibi va reliz konfiguratsiyasi</span><span>90%</span></div>
+                    <div class="bar"><i style="width:90%"></i></div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-top"><span>Umumiy loyiha tayyorligi</span><span>70%</span></div>
+                    <div class="bar"><i class="amber" style="width:70%"></i></div>
+                </div>
+                <p style="font-size:12.5px;color:var(--muted);margin:14px 0 0;">Jami 71 tadan 22 ta fayl yangilandi yoki qo‘shildi (≈27%). Qolgan eski shablonlar hali CDN'ga bog‘liq.</p>
+            </section>
+
+            <section class="card">
+                <h2><span class="step-num">4</span> Keyin qilinadigan ishlar</h2>
+                <ul class="checklist">
+                    <li><code>.env</code> yaratib, haqiqiy <code>DJANGO_SECRET_KEY</code>, <code>ALLOWED_HOSTS</code>, <code>CSRF_TRUSTED_ORIGINS</code> kiritish.</li>
+                    <li>Serverda <code>migrate</code>, <code>collectstatic --noinput</code>, <code>gunicorn</code> bilan relizga chiqarish.</li>
+                    <li>Qolgan shablonlarni (cart, product_detail, login, register, admin_dashboard, fast_delivery, support_24_7, homega) yangi uslubga o‘tkazish.</li>
+                    <li>Eski 9 ta matn testini yangi HTML'ga moslashtirish.</li>
+                    <li>O‘zgarishlarni commit/push qilish va <code>BOT_TOKEN</code> bilan botni sozlash.</li>
+                </ul>
+                <div class="verify">
+                    <span class="pill">✓ manage.py check — 0 xato</span>
+                    <span class="pill">✓ makemigrations --check</span>
+                    <span class="pill">✓ collectstatic</span>
+                    <span class="pill warn">9 ta eski matn testi</span>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <p class="footer">Yangi Savat · Bajarilgan ishlar hisoboti · 2026</p>
+</div>
+</body>
+</html>
