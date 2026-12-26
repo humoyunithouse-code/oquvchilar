@@ -15,27 +15,26 @@ export default function App() {
   const [form, setForm] = useState({});
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const safeProducts = Array.isArray(products) ? products : [];
   const swiperProducts = useMemo(() => {
-    const midpoint = Math.ceil(products.length / 2);
-    return [products.slice(0, midpoint), products.slice(midpoint)];
-  }, [products]);
+    const midpoint = Math.ceil(safeProducts.length / 2);
+    return [safeProducts.slice(0, midpoint), safeProducts.slice(midpoint)];
+  }, [safeProducts]);
 
   async function refreshPrivateData() {
     const [nextCart, nextOrders] = await Promise.all([api('cart/'), api('orders/')]);
-    setCart(nextCart);
-    setOrders(nextOrders);
+    setCart(nextCart && Array.isArray(nextCart.items) ? nextCart : emptyCart);
+    setOrders(Array.isArray(nextOrders) ? nextOrders : []);
   }
 
   useEffect(() => {
     api('csrf/')
       .then(() => Promise.all([
-        api('products/').then(setProducts),
+        api('products/').then((data) => setProducts(Array.isArray(data) ? data : [])),
         api('auth/me/').then(async (currentUser) => {
           setUser(currentUser);
           await refreshPrivateData();
-        }).catch((reason) => {
-          if (!String(reason.message).includes('credentials')) throw reason;
-        }),
+        }).catch(() => {}),
       ]))
       .catch((reason) => setError(reason.message))
       .finally(() => setReady(true));
@@ -65,23 +64,24 @@ export default function App() {
   }
 
   async function addProduct(productId) {
-    await run(async () => setCart(await api('cart/', {
-      method: 'POST',
-      body: JSON.stringify({ product_id: productId, quantity: '1' }),
-    })));
+    await run(async () => {
+      const next = await api('cart/', { method: 'POST', body: JSON.stringify({ product_id: productId, quantity: '1' }) });
+      setCart(next && Array.isArray(next.items) ? next : emptyCart);
+    });
   }
 
   async function updateQuantity(productId, quantity) {
-    await run(async () => setCart(await api(`cart/items/${productId}/`, {
-      method: 'PATCH',
-      body: JSON.stringify({ quantity }),
-    })));
+    await run(async () => {
+      const next = await api(`cart/items/${productId}/`, { method: 'PATCH', body: JSON.stringify({ quantity }) });
+      setCart(next && Array.isArray(next.items) ? next : emptyCart);
+    });
   }
 
   async function removeProduct(productId) {
-    await run(async () => setCart(await api(`cart/items/${productId}/`, {
-      method: 'DELETE',
-    })));
+    await run(async () => {
+      const next = await api(`cart/items/${productId}/`, { method: 'DELETE' });
+      setCart(next && Array.isArray(next.items) ? next : emptyCart);
+    });
   }
 
   async function checkout(event) {
@@ -96,7 +96,8 @@ export default function App() {
 
   async function showAdminOrders() {
     await run(async () => {
-      setOrders(await api('admin/orders/'));
+      const data = await api('admin/orders/');
+      setOrders(Array.isArray(data) ? data : []);
       setPage('admin');
     });
   }
@@ -152,8 +153,8 @@ export default function App() {
       {error && <p className="notice error">{error}</p>}
       {page === 'shop' && <>
         <section className="hero"><div><p className="eyebrow">YANGI SAVAT</p><h1>Yangi mahsulotlar,<br />oson xarid.</h1><p>Har kunlik mahsulotlar — bir savatda.</p><button className="primary" onClick={() => document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' })}>Mahsulotlarni ko‘rish <span>↓</span></button></div><div className="hero-art" aria-hidden="true">🥬<span>🍊</span><i>🥖</i></div></section>
-        <section id="catalog"><div className="section-title"><div><p className="eyebrow">BIZNING TANLOV</p><h2>Mahsulotlar</h2></div><span>{products.length} xil mahsulot</span></div>
-          {products.length === 0
+        <section id="catalog"><div className="section-title"><div><p className="eyebrow">BIZNING TANLOV</p><h2>Mahsulotlar</h2></div><span>{safeProducts.length} xil mahsulot</span></div>
+          {safeProducts.length === 0
             ? <p className="muted">Hozircha mahsulotlar yo‘q.</p>
             : swiperProducts.map((group, index) => group.length > 0 && (
               <ProductSwiper

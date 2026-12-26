@@ -25,14 +25,30 @@ SECRET_KEY = os.getenv(
 DEBUG = os.getenv('DJANGO_DEBUG', '0') == '1'
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    for host in os.getenv(
+        'DJANGO_ALLOWED_HOSTS',
+        'localhost,127.0.0.1,oquvchilar-production.up.railway.app',
+    ).split(',')
     if host.strip()
 ]
+FRONTEND_ORIGIN = os.getenv(
+    'DJANGO_FRONTEND_ORIGIN',
+    'https://webstrom.up.railway.app',
+).strip().rstrip('/')
 CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
+    origin.strip().rstrip('/')
+    for origin in os.getenv(
+        'DJANGO_CSRF_TRUSTED_ORIGINS',
+        f'https://oquvchilar-production.up.railway.app,{FRONTEND_ORIGIN}',
+    ).split(',')
     if origin.strip()
 ]
+CORS_ALLOWED_ORIGINS = [
+    origin.strip().rstrip('/')
+    for origin in os.getenv('DJANGO_CORS_ALLOWED_ORIGINS', FRONTEND_ORIGIN).split(',')
+    if origin.strip()
+]
+CORS_ALLOW_CREDENTIALS = True
 
 
 # Application definition
@@ -45,11 +61,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'corsheaders',
     'shop',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -154,3 +172,8 @@ EMAIL_BACKEND = os.getenv(
     'DJANGO_EMAIL_BACKEND',
     'django.core.mail.backends.console.EmailBackend',
 )
+
+SESSION_COOKIE_SAMESITE = os.getenv('DJANGO_SESSION_COOKIE_SAMESITE', 'None' if not DEBUG else 'Lax')
+CSRF_COOKIE_SAMESITE = os.getenv('DJANGO_CSRF_COOKIE_SAMESITE', 'None' if not DEBUG else 'Lax')
+SESSION_COOKIE_SECURE = os.getenv('DJANGO_SESSION_COOKIE_SECURE', '0' if DEBUG else '1') == '1'
+CSRF_COOKIE_SECURE = os.getenv('DJANGO_CSRF_COOKIE_SECURE', '0' if DEBUG else '1') == '1'

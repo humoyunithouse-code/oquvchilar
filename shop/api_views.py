@@ -4,12 +4,12 @@ from decimal import Decimal, InvalidOperation
 from django.contrib.auth import authenticate, login, logout
 from django.db import transaction
 from django.db.models import F, Q
+from django.middleware.csrf import get_token
 from django.utils.decorators import method_decorator
-from rest_framework.permissions import BasePermission
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -90,7 +90,7 @@ class CsrfView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        return Response({'detail': 'CSRF cookie set'})
+        return Response({'detail': 'CSRF cookie set', 'csrfToken': get_token(request)})
 
 
 class ProductListView(APIView):

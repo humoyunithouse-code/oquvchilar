@@ -1,3 +1,7 @@
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL || 'https://oquvchilar-production.up.railway.app/api'
+).replace(/\/+$/, '');
+
 function csrfToken() {
   const item = document.cookie
     .split('; ')
@@ -11,15 +15,16 @@ export async function api(path, options = {}) {
   if (!['GET', 'HEAD', 'OPTIONS'].includes(options.method || 'GET')) {
     headers['X-CSRFToken'] = csrfToken();
   }
-  const response = await fetch(`/api/${path}`, {
+  const response = await fetch(`${API_BASE}/${String(path).replace(/^\/+/, '')}`, {
     ...options,
     headers,
     credentials: 'include',
   });
   if (response.status === 204) return null;
-  const body = await response.json().catch(() => ({}));
+  const body = await response.json().catch(() => null);
   if (!response.ok) {
-    const message = body.detail || Object.values(body).flat().join(' ');
+    const message = body?.detail
+      || (body && typeof body === 'object' ? Object.values(body).flat().join(' ') : '');
     throw new Error(message || `So‘rov bajarilmadi (${response.status})`);
   }
   return body;
